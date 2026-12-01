@@ -2,7 +2,7 @@
 
 set -e
 
-extension_name="jumpy2a-0.0.1.vsix"
+extension_name="csharp-helper-0.0.1.vsix"
 
 if [ -f "$extension_name" ]; then
     echo "Deleting existing $extension_name..."
