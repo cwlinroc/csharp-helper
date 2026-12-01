@@ -2,7 +2,7 @@
 
 set -e
 
-extension_name="csharp-helper-0.0.1.vsix"
+extension_name="jumpy2a-0.0.1.vsix"
 
 if [ -f "$extension_name" ]; then
     echo "Deleting existing $extension_name..."
@@ -16,18 +16,10 @@ echo "Building extension..."
 pnpm run compile
 
 echo "Packaging extension..."
-npx @vscode/vsce package --no-dependencies
-if [ $? -ne 0 ]; then
-    echo "ERROR: vsce package command failed!"
-    exit 1
-fi
+pnpm exec vsce package --no-dependencies
 
 echo "Installing extension $extension_name..."
 code --install-extension "$extension_name"
-if [ $? -ne 0 ]; then
-    echo "ERROR: code --install-extension command failed!"
-    exit 1
-fi
 
 rm "$extension_name"
 
